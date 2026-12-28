@@ -78,6 +78,7 @@ section "IDs used by other collections" was added.
 | 401 | 2 | PurestDr | `src/airwindows/purestdrive` | |
 | 402 | 2 | TapeHack | `src/airwindows/tapehack` | |
 | 403 | 3 | ToTape9 | `src/airwindows/totape9` | Drive category; install a stock Drive effect too |
+| 924 | 8 | Dusk24 | `src/custom/dusk24` | Experimental 0.10, hardware unverified |
 | 404 | 6 | StChorus | `src/airwindows/stereochorus` | |
 | 405 | 9 | VerbTiny | `src/airwindows/verbtiny` | Hardware unverified |
 | 406 | 7 | ToVinyl4 | `src/airwindows/tovinyl4` | Diagnostic; not in dist/ |
@@ -160,7 +161,7 @@ Reserved, beyond the IDs above: themanro's README reserves gid 8 fxid
 403–499 for its pack, 500–699 and 900–907, 950–957 for NAM captures, and
 700–899 and 930–945 for cabs, and asks other projects to avoid them. In
 403–957 only 908–929 and 946–949 fall outside those reservations, and its
-probes use some of 908–929. TapeEcho4 now takes 946.
+probes use some of 908–929. Dusk24 takes 924 and TapeEcho4 takes 946.
 
 ## Next available fxid for a new release effect
 
