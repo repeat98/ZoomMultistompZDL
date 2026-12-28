@@ -9,6 +9,7 @@ Current custom effects:
 | Effect | Notes |
 |---|---|
 | [ott/](ott/) | OTT-style 3-band upward/downward compressor with `DryWet`, `Time`, `Output`, and `SplitFrq`. Not an Ableton port. |
+| [ferric/](ferric/) | Ferric, a three-head tape echo with wow, tape age, note-value sync and nine knobs. Built with Ziddle's C effect SDK instead of this repository's linker. |
 
 Before adding a new custom effect, read
 [../../docs/SAFE-DSP-RULES.md](../../docs/SAFE-DSP-RULES.md). Keep the first
