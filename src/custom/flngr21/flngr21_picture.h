@@ -1,0 +1,8 @@
+/* For zfx_icon: .screen = { screen } */
+static const char screen[] =
+    "64://8BPz8D/z///wM///8BP///AD8/Af//AD8/Av//Bz8/Af//Aj///wQfHwA/PwB///8Rfx8fAA8PAR8///8Hfx8PDwA//"
+    "/8EPw8PAH///wI/Dz///wF/Dz///wYAz88B//8AAP//AwDwzz8A/wD/z88ADP8Azw/P8P/PzwP//P8/z/D//wD8AP//BAAAB"
+    "AEDBw8fP///BX8fBwMAAAgHH///Ah8BAAADAR///wB/AwAAAg///wAHAAABB/9/AAABP///BfD//wPw8/MC//D//wD88P/88"
+    "/MB/P/w//8A/PP//wXz8PPzAf//APPw8///AwAACwMHHx8ABwEAAA4BDw8AAAAIAx8AAAUDAwAAAAMPAAAD//8CAwN+AAD/A"
+    "ACHfwkZKUYAfgkJAX4AAQEAfwEBAAB/SUkBQQAAD39BQQE+AH9JSQFBAH8JCQEGAAEBAH8BAQAAfwgIAX8AABJ/CQkBAQAAA"
+    "GBgAAAAAX9JSQE2AAAK";

@@ -35,21 +35,23 @@ First echo within 1 dB up to 6 kHz at most settings (1.9 dB at the slowest speed
 Known differences: at the slowest speed 4 dB more at 10-12 kHz, runaway settles at 550 Hz (Galaxy 420), hiss 3-4 dB
 higher (at -121 dBFS or lower), Galaxy's level loss on old, slow tape (up to 3 dB) is left out, no spring reverb.
 
-## On a real MS-70CDR (MIDISTOMP 2.0.5, 26 Dec 2026)
+## On a real MS-70CDR (MIDISTOMP 2.0.5, 28 Dec 2026)
 
-Measured on version 0.20, then named RustEcho (ID 8/474). 1.00 has the same sound code; its name, ID, version, screen
-title and declared DSP cost changed.
+Measured on this exact 1.00 file, except the longest block with all knobs up (version 0.20, same sound code).
 
 | | Ferric | TapeEcho3 |
 | --- | --- | --- |
 | Average DSP load, defaults | 6.1 % (6.9 % with three heads) | 10.5 % |
-| Longest single block | 10.1 % (10.6 % all knobs up, three heads) | 15.9 % |
+| Longest single block | 11.0 % with three heads (10.6 % all knobs up) | 15.9 % |
 | Late audio blocks | 0 | 0 |
 
 - Declared cost: Ferric 70, TapeEcho3 43, of the 225 a patch may add up to.
 - Heads: 200.2 / 378.2 / 547.2 ms measured for 200 / 378 / 547 ms.
 - Tone of the first repeat matches the Mac build within 0.1 dB, 100 Hz to 8 kHz, at AGE 0, 50 and 100.
 
-Not tested on a pedal: this exact 1.00 file, tapping the tempo with the footswitch, MIDI clock (version 0.10
-kept within 1.4 ms of a USB MIDI clock), a saved patch after a power cycle,
-long chains, Zoom's 2.10 without MIDISTOMP, and the MS-50G and MS-60B.
+- SYNC 1/8 and 1/4 on a USB MIDI clock at 60, 90 and 140 BPM: within 0.3 ms.
+- Tapping the tempo with the footswitch moves the echo; a saved patch came back with every knob after a power cycle.
+- Every knob end to end while playing: no dropout, 2 late blocks in 15 seconds.
+- In one patch with SweepFlt, Gloaming and FLNGR-21: 51 % on average, 57 % with heavy settings, now and then a late block.
+
+Not tested on a pedal: Zoom's 2.10 without MIDISTOMP, and the MS-50G and MS-60B.

@@ -11,6 +11,9 @@ dated. Effects in [dist/](dist/) carry their own version in the file
   to the tapped tempo, effect ID 8/441, in [src/custom/ferric/](src/custom/ferric/).
   The file is on the [ferric-1.00](https://github.com/repeat98/ZoomMultistompZDL/releases/tag/ferric-1.00)
   release.
+- **SweepFlt** (auto filter, 8/442), **Gloaming** (reverb, 8/443) and **FLNGR-21** (BBD flanger, 8/444) are new, each 1.00, in
+  [src/custom/](src/custom/). The files are on the [sweepflt-1.00](https://github.com/repeat98/ZoomMultistompZDL/releases/tag/sweepflt-1.00),
+  [gloaming-1.00](https://github.com/repeat98/ZoomMultistompZDL/releases/tag/gloaming-1.00) and [flngr21-1.00](https://github.com/repeat98/ZoomMultistompZDL/releases/tag/flngr21-1.00) releases.
 - **Spool** has a new effect ID, 914 (was 409), as version 1.02; the sound is
   unchanged. TEcho4.ZDL from another collection used 409 too, and swapping
   the two in Zoom Effect Manager froze an MS-70CDR at boot until its ROM was
