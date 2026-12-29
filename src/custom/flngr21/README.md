@@ -2,7 +2,7 @@
 
 A stereo BBD flanger and double tracker for the Zoom MS-70CDR by Jannik Aßfalg, voiced after the Dynacord TAM-21 through the
 author's own circuit model. Dynacord has no part in it, and none of its code or data is used. Delay group, ID 8/444,
-version 1.00. The file is `FLNGR21.ZDL`, because the pedal allows no hyphen in a file name.
+version 1.02. The file is `FLNGR21.ZDL`, because the pedal allows no hyphen in a file name.
 
 | Knob | Range | |
 | --- | --- | --- |
@@ -31,7 +31,15 @@ Against the circuit model at 44.1 kHz: wet response within 0.4 dB up to 10 kHz (
 Whether a real unit adds or subtracts the effect, and whether its lines move together or apart, is not settled: that is what
 LNG+ and JET are for.
 
-## On a real MS-70CDR (MIDISTOMP 2.0.5, 28 Dec 2026)
+## Version 1.02
+
+FLNGR-21 now reserves 29 DSP units per slot, down from 30. Only the version and the reservation change. The flanger runs the same algorithm.
+
+Check the load in your patch before playing live. The patch budget alone cannot guarantee uninterrupted audio.
+
+The control layout and defaults are unchanged. The compiled A/B renders matched 1.00 sample for sample in the tested settings. On 29 December 2026 the effect ran in a chain on an MS-70CDR with MIDISTOMP 2.0.5. The USB readback matched the published file. The author confirmed playing it and checking saved patches after restarting the pedal.
+
+## Version 1.00 · On a real MS-70CDR (MIDISTOMP 2.0.5, 28 Dec 2026)
 
 Measured on this exact 1.00 file unless a line says otherwise.
 

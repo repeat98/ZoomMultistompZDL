@@ -225,7 +225,7 @@ const struct zfx_effect zfx_effect = {
     .name = "FLNGR-21",
     .category = "DLY",
     .id = 444,
-    .version = "1.00",
+    .version = "1.02",
     .icon = &icon,
     .description = "BBD flanger and double tracker with tap tempo.",
     .knobs = knobs,
@@ -233,7 +233,7 @@ const struct zfx_effect zfx_effect = {
     .process = process,
     .state_bytes = sizeof(struct state),
     .delay_floats = DELAY_FLOATS,
-    .dsp_cost = 30,                         /* ten times the average load in percent on a real MS-70CDR: 2.2 in FL1, 2.8 in the other modes */
+    .dsp_cost = 29,
     .bypass = ZFX_BYPASS_CUSTOM,            /* process() fades itself, and is bounded by its own clip: smaller file */
     .output_guard = ZFX_OUTPUT_UNGUARDED,
 };
