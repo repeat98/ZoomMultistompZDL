@@ -1,6 +1,6 @@
 # Fall910
 
-A pitch-shifting echo for the original Zoom MS-70CDR, inspired by the Eventide H910. Experimental 0.20 uses one Delay slot, group 8, ID 925. Tested in software only.
+A pitch-shifting echo for the original Zoom MS-70CDR, inspired by the Eventide H910. Version 0.20 uses one Delay slot, group 8, ID 925. Tested on the original MS-70CDR with MIDISTOMP 2.0.5. Reserves 85 DSP units.
 
 Start with a short stab. The default 0.97 ratio drops the pitch a little further each time the sound comes around. Try 1.12 for a climb. Press bypass to stop feeding the loop and let the last notes ring.
 
@@ -84,4 +84,4 @@ done
 FW="$FW" python3 -B switches.py "$work/host" FALL910.ZDL
 ```
 
-The header for the original panel is included. To recreate it, run picture.py with a PBM output path, then ziddle effect icon on that PBM. See [the test record](TESTING.md) for measurements and outstanding hardware work.
+The header for the original panel is included. To recreate it, run picture.py with a PBM output path, then ziddle effect icon on that PBM. See [the test record](TESTING.md) for measurements and pedal tests.

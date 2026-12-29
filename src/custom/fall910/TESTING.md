@@ -1,6 +1,6 @@
 # Fall910 0.20
 
-FALL910.ZDL for MS-70CDR 2.10, 18,552 bytes. SHA-256 `66f60509e129e1de2b9012f996c51323f574455d5a8a21e1bfdbe2a62fbf003b`. Ziddle 1796941187 and TI cl6x 8.5.0.LTS. Cost 110 is provisional. No hardware was tested.
+FALL910.ZDL, 18,552 bytes, SHA-256 `1354d338b012ccfb0149d358aab729be3cf1090fe7d209891deb0807f06f3707`. Delay 925, cost 85. Ziddle 1796941187 with TI cl6x 8.5.0.LTS. A clean compile matched the file read back from the pedal. The earlier listening build differs in one byte for the DSP reservation. Automated knob and bypass renders matched byte for byte.
 
 ## Reference listening
 
@@ -35,13 +35,21 @@ Synthetic comparisons used the C host and the Audio Unit with matching controls.
 | Check | Observation |
 |---|---|
 | Loader | The emulated MS-70CDR 2.10 loader admitted the file using the Main.bin member of the official Mac ZIP. 15,816 bytes remained in a 30,720 byte arena. Ziddle file and stock-code checks passed. |
-| Lifecycle | Both load addresses passed. Worst observed callback 7,235 cycles, settled 5,525. Object data 624 bytes and observed stack depth 156 bytes. Compiler advisories on loop scheduling. Interrupt headroom and patch cost on a real pedal remain unknown. |
+| Lifecycle | Both load addresses passed. Worst observed callback 7,235 cycles, settled 5,525. Object data 624 bytes and observed stack depth 156 bytes. Compiler advisories on loop scheduling. Worst-case interrupt headroom remains unknown. |
 | Controls | Checked all four labels and 16 TIME values. Default compiler probes leave TIME and AMT inactive in Man. Separate renders cover both. C host passed 8 and 16 frame routing, anti-phase cancellation, silence, bypass tails, all nine controls and edits with and without address and undefined behavior sanitizers. |
 | Switches | A compiled 50,400-frame render matched the C host exactly through 18 events including all four modes, time changes, high feedback, bypass and re-engagement. Ziddle rounds seconds to a sample before advancing to a block boundary. Rounding up instead moved bypass by eight frames and gave 0.0103 FS error. The control test keeps this as a negative case. |
 | Listening | At 44.1 kHz, all 14 ZDL renders agreed with the C host within 1e-6 FS. Both mix and wet comparisons stayed within 0.13 LU of their respective targets. The separate WebAssembly audition matched the desktop DSP sample for sample on five source excerpts before monitor gain. |
 | Stress | 370 runs, 146,866,320 frames with maximum feedback and return. NaN-filled delay memory, hot input, all 151 coarse ratios, 16 fixed times, 101 AMT settings in each automatic mode and a rapid-edit run. Bypass after three seconds. The last second of each run was silent. Maximum summed output under overload reached 2.0 FS. Leave headroom. |
 | Identity | The general registry script has a separate Taffy name mismatch. Independent header checks found no conflict among the registry entries, 52 source manifests, 35 Modwerk listings and 849 local effects. Private effects may differ. |
 
-## Physical units
+## On the MS-70CDR, 29 December 2026
 
-No pedal was written or tested. No physical H910 was measured. Before release, use a fresh patch with a low monitor level and low FDBK. Check the three control pages, routing, load alone and in a full patch, stereo dry integrity, tails, switching while feedback is active, noise, memory use at maximum time, highest ratios, saving, recall and restart. Keep results tied to the exact file hash.
+Jannik Aßfalg tested the release file on an original MS-70CDR running MIDISTOMP 2.0.5 on Zoom 2.10 at 300 MHz. After a backup, the USB file service installed the file. The readback matched the SHA-256 above. The pedal ran it alone and alongside three other effects. The saved patch was read back with all four effect IDs, enabled states and knob values intact. The DSP bypass mask was clear. The author played all four and reported that they sounded good.
+
+The effect used 10.1% CPU alone and 11.3% in the four-effect patch at Man, RATIO 0.97, FDBK 44, RTN 32. The allocation of 85 DSP units is based on callback peaks calibrated against ten stock effects. It is a patch reservation. CPU figures come from the pedal’s timing meter, in blocks of eight samples at 44.1 kHz.
+
+The tested order was Fall910, Dusk24 in Echo, Swirl77 and Tide23 in Verb. The meter averaged 62.04% total CPU across six readings and counted no new late blocks across 30 windows of 4,096 blocks. All four reserve 295 of 300 units together. On stock 2.10 the budget is 225, so use fewer effects. A different order with both reverbs active reached 77.6% CPU and flagged a late block. Rapid USB polling also produced late blocks on the starting patch.
+
+Delay, A-F and Env also ran in this patch for five measured windows each without an increase in late blocks.
+
+Power-cycle recall, exhaustive physical control and footswitch tests, other pedals and unmodified Zoom firmware remain unverified. No reference hardware was used for a direct listening comparison.

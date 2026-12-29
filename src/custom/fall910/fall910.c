@@ -225,5 +225,5 @@ const struct zfx_effect zfx_effect={
     .description="Ten-bit pitch echo with fixed delay, automatic modulation and envelope control.",
     .knobs=knobs,.knob_count=KNOBS,.icon=&icon,.process=process,
     .state_bytes=sizeof(struct state),.delay_floats=SIZE,
-    .dsp_cost=110.0f,.bypass=ZFX_BYPASS_TAILS
+    .dsp_cost=85.0f,.bypass=ZFX_BYPASS_TAILS
 };
