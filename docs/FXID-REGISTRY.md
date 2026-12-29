@@ -83,6 +83,7 @@ section "IDs used by other collections" was added.
 | 406 | 7 | ToVinyl4 | `src/airwindows/tovinyl4` | Diagnostic; not in dist/ |
 | 408 | 9 | Galactic | `src/airwindows/galactic` | Hardware unverified |
 | 946 | 8 | TapeEcho4 | `src/airwindows/tapeecho4` | Ships as TEcho4.ZDL. Was 409 until 2026-10-29 (issue #8) |
+| 949 | 8 | Tide23 | `src/custom/tide23` | 0.10, MS-70CDR with MIDISTOMP 2.0.5 |
 | 410 | 1 | OTT | `src/custom/ott` | Hardware unverified |
 
 Retired: **409 / gid 8** (TapeEcho4 until 2026-10-29). Spool.ZDL uses it;
@@ -164,10 +165,9 @@ probes use some of 908–929. TapeEcho4 now takes 946.
 
 ## Next available fxid for a new release effect
 
-Checked 2026-10-29: **947 – 949** in gid 8 are unused by this repo and every
-collection above, in every gid. Elsewhere in 403–957 the space is used or
-reserved by themanro's pack; agree an ID with that project before taking one
-from its reserved ranges.
+Modwerk lists ChopDly at 8/947. Swirl77 and Tide23 reserve 8/948 and 8/949.
+Check current collections and the Modwerk board before taking a free ID
+in 908–929. Agree with the other project before using any reserved ID.
 
 When you claim a new fxid, add it to this table in the same PR that adds the
-`manifest.json`.
+effect.
