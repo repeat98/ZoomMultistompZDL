@@ -220,5 +220,5 @@ const struct zfx_effect zfx_effect={
     .description="Stereo tap patterns with moving reverb or a single echo in the feedback path.",
     .knobs=knobs,.knob_count=KNOBS,.icon=&icon,.process=process,
     .state_bytes=sizeof(struct state),.delay_floats=SIZE,
-    .dsp_cost=110.0f,.bypass=ZFX_BYPASS_TAILS
+    .dsp_cost=80.0f,.bypass=ZFX_BYPASS_TAILS
 };

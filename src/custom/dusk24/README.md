@@ -1,6 +1,6 @@
 # Dusk24
 
-A moving stereo reverb and multi-tap echo for the original Zoom MS-70CDR, inspired by the Ursa Major SST-282. Experimental version 0.10 uses one Delay slot, group 8, ID 924. Only tested in software.
+A moving stereo reverb and multi-tap echo for the original Zoom MS-70CDR, inspired by the Ursa Major SST-282. Version 0.10 uses one Delay slot, group 8, ID 924. Tested on the original MS-70CDR with MIDISTOMP 2.0.5. Reserves 80 DSP units.
 
 Play one short chord through Cloud. Switch to Late before the chord fades. The same reverb continues inside the delay memory, but the sound reaches your ears about a quarter second later. Try Repeat 4 on a snare and turn up the feedback. Bypass cuts the send and lets the tail ring out. Leave headroom for the return. The dry path stays at unity.
 
@@ -53,4 +53,4 @@ cc -std=c11 -O2 -ffp-contract=off -Wno-pointer-to-int-cast -DZFX_HOST \
 /tmp/dusk24-stress
 ```
 
-The header for the original panel is included. To recreate it, run picture.py with a PBM output path, then ziddle effect icon on that PBM. See [the test record](TESTING.md) for the calibration procedure and hardware work.
+The header for the original panel is included. To recreate it, run picture.py with a PBM output path, then ziddle effect icon on that PBM. See [the test record](TESTING.md) for measurements and pedal tests.

@@ -78,7 +78,7 @@ section "IDs used by other collections" was added.
 | 401 | 2 | PurestDr | `src/airwindows/purestdrive` | |
 | 402 | 2 | TapeHack | `src/airwindows/tapehack` | |
 | 403 | 3 | ToTape9 | `src/airwindows/totape9` | Drive category; install a stock Drive effect too |
-| 924 | 8 | Dusk24 | `src/custom/dusk24` | Experimental 0.10, hardware unverified |
+| 924 | 8 | Dusk24 | `src/custom/dusk24` | 0.10, MS-70CDR with MIDISTOMP 2.0.5 |
 | 404 | 6 | StChorus | `src/airwindows/stereochorus` | |
 | 405 | 9 | VerbTiny | `src/airwindows/verbtiny` | Hardware unverified |
 | 406 | 7 | ToVinyl4 | `src/airwindows/tovinyl4` | Diagnostic; not in dist/ |
