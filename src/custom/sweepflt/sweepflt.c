@@ -110,7 +110,7 @@ static const struct zfx_knob knobs[KNOBS] = {
 };
 
 struct state {
-    unsigned int phase, free_step, rng;
+    unsigned int phase, free_step, rng, settled_frames;
     float attack, release, follow, held[2], sway[2], g[2];
     float path[2][21];                                      /* half-bands, filters and what passes between them */
 };
@@ -204,14 +204,21 @@ static void process(const struct zfx_io *io)
     float pace = restarted ? per_frame : 1.0f / 356.0f, soften = restarted ? 1.0f : n * (1.0f / 70.0f);
 
     if (io->knob_changed || restarted) aim(io->knob_value, io->knob_position, s, laws->to);
-    for (i = 0; i < LAWS; i++) {
-        float away = to[i] - now[i];
-        move[i] = away * (zfx_fabsf(away) < 1e-9f ? per_frame : pace);                      /* arrives: no denormals */
-    }
-    for (k = 0; k < frames; k++) {
-        float *restrict row = laws->glide[k];
-        _Pragma("UNROLL(1)")
-        for (i = 0; i < LAWS; i++) row[i] = now[i] += move[i];
+    /* Reuse the rows only after a whole block with no representable
+     * movement. The envelope, filter and tempo keep advancing every block. */
+    if (io->knob_changed || restarted || s->settled_frames != frames) {
+        unsigned int moving = 0;
+        for (i = 0; i < LAWS; i++) {
+            float away = to[i] - now[i];
+            move[i] = away * (zfx_fabsf(away) < 1e-9f ? per_frame : pace);                      /* arrives: no denormals */
+            moving |= now[i] + move[i] != now[i];
+        }
+        for (k = 0; k < frames; k++) {
+            float *restrict row = laws->glide[k];
+            _Pragma("UNROLL(1)")
+            for (i = 0; i < LAWS; i++) row[i] = now[i] += move[i];
+        }
+        s->settled_frames = moving ? 0u : frames;
     }
 
     /* The LFO keeps its phase whatever happens to RATE, SHAPE or the tempo. */
@@ -295,7 +302,7 @@ const struct zfx_effect zfx_effect = {
     .name = "SweepFlt",
     .category = "DLY",
     .id = 442,
-    .version = "1.00",
+    .version = "1.02",
     .icon = &icon,
     .description = "Auto filter with envelope, tap-synced LFO and drive.",
     .knobs = knobs,
@@ -303,7 +310,7 @@ const struct zfx_effect zfx_effect = {
     .process = process,
     .state_bytes = sizeof(struct state),
     .delay_floats = sizeof(struct laws) / sizeof(float),
-    .dsp_cost = 90,                         /* ten times the average load in percent on a real MS-70CDR: 7.4 with RATE in Hz, 8.8 synced */
+    .dsp_cost = 86,
     .output_guard = ZFX_OUTPUT_UNGUARDED,   /* DOWN bounds the output and the follower's loop keeps broken input out */
     .bypass = ZFX_BYPASS_CONTINUE,          /* the LFO keeps time while the effect is off */
 };

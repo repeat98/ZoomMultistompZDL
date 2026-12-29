@@ -2,7 +2,7 @@
 
 A stereo sweeping filter for the Zoom MS-70CDR by Jannik Aßfalg, inspired by the auto filter in Ableton Live (from its
 public manual only; no code or data of it is used, and Ableton has no part in it). It has never been compared with that
-device. Its target is `ref.c`, an exact model written for this effect. Delay group, ID 8/442, version 1.00.
+device. Its target is `ref.c`, an exact model written for this effect. Delay group, ID 8/442, version 1.02.
 
 | Knob | Range | Default | |
 | --- | --- | --- | --- |
@@ -34,7 +34,15 @@ Picture: `python3 picture.py SweepFlt pic.pbm`, then `ziddle effect icon pic.pbm
   -6 dBFS in). At DRIVE 50 it is -64 dB or better there.
 - At DRIVE 0 a full-scale sine still gets 2.75 % distortion from the output ceiling; at -3 dBFS it is 0.02 %.
 
-## On a real MS-70CDR (MIDISTOMP 2.0.5, 28 Dec 2026)
+## Version 1.02
+
+SweepFlt now reserves 86 DSP units per slot, down from 90. Once a whole block of control ramps has settled, the next block can reuse those values. Tempo, the envelope and both filters keep moving.
+
+Check the load in your patch before playing live. The patch budget alone cannot guarantee uninterrupted audio.
+
+The control layout and defaults are unchanged. The compiled A/B renders matched 1.00 sample for sample in the tested settings. On 29 December 2026 the effect ran in a chain on an MS-70CDR with MIDISTOMP 2.0.5. The USB readback matched the published file. The author confirmed playing it and checking saved patches after restarting the pedal.
+
+## Version 1.00 · On a real MS-70CDR (MIDISTOMP 2.0.5, 28 Dec 2026)
 
 Measured on this exact 1.00 file unless a line says otherwise.
 
