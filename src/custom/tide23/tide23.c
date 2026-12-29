@@ -214,5 +214,5 @@ const struct zfx_effect zfx_effect={
     .description="Dual-clock echo and reverb with a modulated stereo return.",
     .knobs=knobs,.knob_count=KNOBS,.icon=&icon,.process=process,
     .state_bytes=sizeof(struct state),.delay_floats=sizeof(struct memory)/sizeof(float),
-    .dsp_cost=110.0f,.bypass=ZFX_BYPASS_TAILS
+    .dsp_cost=89.0f,.bypass=ZFX_BYPASS_TAILS
 };

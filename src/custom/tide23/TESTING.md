@@ -1,6 +1,6 @@
 # Tide23 0.10 test record
 
-The listening build targets the original MS-70CDR on firmware 2.10. The compiler is TI cl6x 8.5.0.LTS with Ziddle 1796941187. Group 8, ID 949. The declared DSP cost of 110 is provisional.
+TIDE23.ZDL, 19,032 bytes, SHA-256 `5aad1bd060082970b596ab7ec422402a6b151e9bd522165585a3344275406370`. Delay 949, cost 89. Ziddle 1796941187 with TI cl6x 8.5.0.LTS. A clean compile matched the file read back from the pedal. The earlier listening build differs in one byte for the DSP reservation. Automated knob and bypass renders matched byte for byte.
 
 ## Software evidence
 
@@ -13,8 +13,12 @@ The listening build targets the original MS-70CDR on firmware 2.10. The compiler
 | Listening | Five local dub inputs, each with a dry, static, modulated and isolated wet comparison. Constant gain per take for listening. The end stop adjustment at REGEN 100 left all five host renders and their depth-zero versions sample-identical. No private audio is distributed. |
 | ID check | The general registry script stops on the existing Taffy manifest filename. A separate search found no matching ID among 52 source manifests, 35 Modwerk listings, 849 local effects or the external registry. A player's own effects may differ. |
 
-## Physical units
+## On the MS-70CDR, 29 December 2026
 
-Neither a pedal nor a rack unit was available for this test. No pedal was written. The feedback matrix, tap selection, modulation law, companders and gain scaling still need direct comparison against hardware. The factory graphs cover single-pass frequency response.
+Jannik Aßfalg tested the release file on an original MS-70CDR running MIDISTOMP 2.0.5 on Zoom 2.10 at 300 MHz. After a backup, the USB file service installed the file. The readback matched the SHA-256 above. The pedal ran it alone and alongside three other effects. The saved patch was read back with all four effect IDs, enabled states and knob values intact. The DSP bypass mask was clear. The author played all four and reported that they sounded good.
 
-Before release, back up the pedal, confirm that the ID and filename are free, and check the exact build on a physical MS-70CDR. Verify the panel and all three pages, mono input, dry stereo, the return on each channel, bypass tails, noise and clipping, especially at high REGEN and RTN. Change modes while audio is playing. Check transitions and DSP headroom in a busy patch, save and recall it, then repeat after a power cycle.
+The effect used 13.0% CPU alone and 14.3% in the four-effect patch at Verb, RANGE 100ms, REGEN 74, RTN 26, DEPTH 35. The allocation of 89 DSP units is based on callback peaks calibrated against ten stock effects. It is a patch reservation. CPU figures come from the pedal’s timing meter, in blocks of eight samples at 44.1 kHz.
+
+The tested order was Fall910, Dusk24 in Echo, Swirl77 and Tide23 in Verb. The meter averaged 62.04% total CPU across six readings and counted no new late blocks across 30 windows of 4,096 blocks. All four reserve 295 of 300 units together. On stock 2.10 the budget is 225, so use fewer effects. A different order with both reverbs active reached 77.6% CPU and flagged a late block. Rapid USB polling also produced late blocks on the starting patch.
+
+Power-cycle recall, exhaustive physical control and footswitch tests, other pedals and unmodified Zoom firmware remain unverified. No reference hardware was used for a direct listening comparison.

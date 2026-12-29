@@ -1,6 +1,6 @@
 # Tide23
 
-Tide23 is a modulated echo and stereo reverb for the original Zoom MS-70CDR. It follows the two delay lines in the Dynacord VRS-23. Experimental version 0.10 uses one Delay slot, group 8, ID 949. It has only been tested in software.
+Tide23 is a modulated echo and stereo reverb for the original Zoom MS-70CDR. It follows the two delay lines in the Dynacord VRS-23. Version 0.10 uses one Delay slot, group 8, ID 949. Tested on the original MS-70CDR with MIDISTOMP 2.0.5. Reserves 89 DSP units.
 
 For a dub send, play one chord in Verb mode, then bypass the effect. The tail keeps moving while the next chord stays dry. Try switching DEPTH between 0 and 61 on the same phrase. Set RTN low at first and leave input headroom. The dry path stays at unity, so a loud return can clip the next effect or the pedal output.
 
@@ -59,4 +59,4 @@ The generated panel header is included. To redraw it, run picture.py with a PBM 
 
 [comparison.csv](comparison.csv) compares stepped sine tests against approximate readings of the [factory curves on page 6](https://www.florian-anwander.de/dynacord_vrs23/Dynacord_VRS-23_ServiceManual.pdf#page=6). For each setting, play one second per frequency in ascending order, subtract the dry signal and measure the last 200 ms. Each curve is relative to 500 Hz. The tests use Echo, full TONE and RTN, DRIVE 50, REGEN and DEPTH zero. Levels of 0.05 and 0.005 peak full scale represent the two test levels 20 dB apart. The voltage mapping is assumed. The chart guided the filter fit, so the errors describe that fit only. The quiet short setting has the largest treble discrepancy, about 4 dB at 5 kHz.
 
-See [TESTING.md](TESTING.md) for software results and remaining hardware work.
+See [TESTING.md](TESTING.md) for measurements and pedal tests.
