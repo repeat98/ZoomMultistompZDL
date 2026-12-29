@@ -2,7 +2,7 @@
 
 Two cross-coupled 24 dB ladder filters woven into a stereo delay network, for the Zoom MS-70CDR by Jannik Aßfalg. The idea is
 the Jomox T-Resonator's, taken from its public manual only: no code, circuit or recording of it is used, it has not been
-compared with one, and Jomox has no part in this. Delay group, ID 8/445, version 1.00.
+compared with one, and Jomox has no part in this. Delay group, ID 8/445, version 1.02.
 
 | Knob | Range | Default | |
 | --- | --- | --- | --- |
@@ -42,7 +42,15 @@ linker. It needs TI cl6x 8.5 and your own copy of Zoom's 2.10 updater:
 Check: `python3 check.py ZIDDLE/crates/4-make/effect-contract/include` (needs numpy; add `sound`, `screams`, `moves` or `safety` for one part).
 Picture: `python3 picture.py T-Res pic.pbm`, then `ziddle effect icon pic.pbm` into `tres_picture.h`.
 
-## Load
+## Version 1.02
+
+T-Res now reserves 145 DSP units per slot, down from 160. Fixed reverb lines read a single sample. Moving lines keep linear interpolation. Delay coefficients only need refreshing after a program, TIME or SPLIT change.
+
+Start with one T-Res. Two fit the MIDISTOMP budget but a test with the same processing code recorded two late audio blocks. Check your patch before playing live.
+
+The control layout and defaults are unchanged. The compiled A/B renders matched 1.00 sample for sample in the tested settings. On 29 December 2026 the effect ran in a chain on an MS-70CDR with MIDISTOMP 2.0.5. The USB readback matched the published file. The author confirmed playing it and checking saved patches after restarting the pedal.
+
+## Version 1.00 · Load
 
 This version on a real MS-70CDR with MIDISTOMP 2.0.5, 28 December 2026, average alone in a patch: 9.1 % DLY 1 and DLY 2, 10.6 % PIPE4,
 12.2 % PIPE6, 15.0 to 15.5 % chorus, flanger and both reverbs, 0.3 % when off. Second in a chain of three: up to 16.5 %. Longest single

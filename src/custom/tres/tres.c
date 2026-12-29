@@ -166,7 +166,7 @@ static void process(const struct zfx_io *io)
     }
 
     /* The network: where each line is read, and all of the block's delayed sound. */
-    if (io->knob_changed || fresh) {
+    if (fresh || (io->knob_changed & ((1u << TIME) | (1u << SPLIT)))) {
         s->ranged = p->low * zfx_powf(p->high * inverse(p->low), v[TIME]);
         s->right = s->ranged * p->right * zfx__exp2(-split);
         s->share = 2.0f * inverse((float)(int)(LINES - p->sum_from) + TINY);
@@ -185,6 +185,22 @@ static void process(const struct zfx_io *io)
         const struct line *line = &p->line[j];
         unsigned int mask = MASK(j), joined = j >= p->sum_from;
         float longest = (float)(int)(mask - 40u), slope = 0.5f * n, to, level = s->duck * (joined ? p->reverb_out : p->out);
+        /* All the diffuse lines have fixed integer lengths. They start at
+         * that length on reset, have no sway or chorus, and never glide. */
+        if (joined && line->follows == FIXED && !line->sway && (j >= 2u || !p->depth)
+            && line->length >= SHORTEST && line->length <= longest && (float)(int)line->length == line->length) {
+            unsigned int delay = (unsigned int)(int)line->length, read = s->write - delay;
+            const float *restrict ring = m->lines + RING(j);
+            float *restrict out = m->out[j], *restrict wet = j & 1u ? wet_r : wet_l;
+            float gain = delay + 2u <= s->valid ? 1.0f : 0.0f;
+            if (j & 2u) level = -level;
+            ZFX_FRAME_LOOP
+            for (i = 0; i < frames; i++) {
+                float a = gain * ring[(read + i) & mask];
+                out[i] = a; wet[i] += level * a; sum[i] += a;
+            }
+            continue;
+        }
         float target = line->length * times[line->follows];
         s->length[j] = fresh ? target : s->length[j] + held((target - s->length[j]) * n * (1.0f / 2048.0f), slope);
         to = s->length[j] * (1.0f + 0.01f * (float)line->sway * swing) + (j < 2u ? chorus[j] : 0.0f);
@@ -257,7 +273,7 @@ const struct zfx_effect zfx_effect = {
     .name = "T-Res",
     .category = "DLY",
     .id = 445,
-    .version = "1.00",
+    .version = "1.02",
     .icon = &icon,
     .description = "Two ladder filters woven into a delay.",
     .knobs = knobs,
@@ -265,6 +281,6 @@ const struct zfx_effect zfx_effect = {
     .process = process,
     .state_bytes = sizeof(struct state),
     .delay_floats = sizeof(struct memory) / sizeof(float),
-    .dsp_cost = 160,                      /* ten times the average load in percent on a real MS-70CDR, alone in a patch: 9.1 at the defaults, 15.6 at worst */
+    .dsp_cost = 145,
     .bypass = ZFX_BYPASS_DRY,               /* a network that feeds itself would never fade as a tail */
 };
