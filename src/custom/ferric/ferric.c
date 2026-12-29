@@ -60,6 +60,7 @@ struct state {
     unsigned int wow_phase, flutter_phase, rng;
     float speed, wow_rate, flutter_rate, flutter_target, wobble[3];
     float drive, feedback, wet, dry, age;
+    float target_drive, target_feedback, target_wet, target_dry;
     float corner[3], worn[3];
     float z[9][2];                                          /* the filters in signal order: five playback, four record */
     float head[ZFX_MAX_FRAMES], old[ZFX_MAX_FRAMES];
@@ -128,14 +129,19 @@ static void process(const struct zfx_io *io)
     unsigned int heads = io->knob_position[HEADS] > 6u ? 0u : io->knob_position[HEADS], h;
     int target = sync ? (int)zfx_division_samples(sync - 1u, LONGEST) : (int)(v[TIME] * 44.1f);
     target = (target > LONGEST ? LONGEST : target) * 256;
-    float fb = v[FB], mix = v[MIX];
-    float level = zfx_exp10f(v[REC] * 0.05f);
-    float makeup = zfx_exp10f(v[REC] * -0.03f);             /* the Octatrack Tape Echo's: hotter tape comes back 0.4 dB a dB louder */
-    float drive = 1.870684f * level;                        /* RecLv 50 is Galaxy's Input 5 */
-    float feedback = 2.36f * zfx_powf(fb, 2.26f)            /* Galaxy's Feedback knob: one head runs away from about 69 */
-                   * head_loop[head_count(head_masks[heads])];
-    float wet = 1.412538f * mix * mix * (1.3f - 0.3f * mix * mix * mix * mix * mix) * makeup * (1.0f / 1.870684f);
-    float dry = mix < 0.5f ? 1.0f : 2.0f - 2.0f * mix;
+    /* Only these four knobs change the gain targets. Keep the motor,
+     * tempo lookup and sample-by-sample gain smoothing running as before. */
+    if (io->restarted || (io->knob_changed & ((1u << FB) | (1u << MIX) | (1u << REC) | (1u << HEADS)))) {
+        float fb = v[FB], mix = v[MIX];
+        float level = zfx_exp10f(v[REC] * 0.05f);
+        float makeup = zfx_exp10f(v[REC] * -0.03f);             /* the Octatrack Tape Echo's: hotter tape comes back 0.4 dB a dB louder */
+        s->target_drive = 1.870684f * level;                        /* RecLv 50 is Galaxy's Input 5 */
+        s->target_feedback = 2.36f * zfx_powf(fb, 2.26f)            /* Galaxy's Feedback knob: one head runs away from about 69 */
+                       * head_loop[head_count(head_masks[heads])];
+        s->target_wet = 1.412538f * mix * mix * (1.3f - 0.3f * mix * mix * mix * mix * mix) * makeup * (1.0f / 1.870684f);
+        s->target_dry = mix < 0.5f ? 1.0f : 2.0f - 2.0f * mix;
+    }
+    float drive = s->target_drive, feedback = s->target_feedback, wet = s->target_wet, dry = s->target_dry;
 
     if (io->restarted) {
         s->write = 0; s->valid = 0; s->mode = sync; s->fade = 0; s->position = s->from = target; s->heads = s->from_heads = heads;
@@ -285,7 +291,7 @@ const struct zfx_effect zfx_effect = {
     .name = "Ferric",
     .category = "DLY",
     .id = 441,
-    .version = "1.00",
+    .version = "1.02",
     .icon = &icon,
     .description = "Tape echo with wow, wear and tap tempo.",
     .knobs = knobs,
@@ -293,6 +299,6 @@ const struct zfx_effect zfx_effect = {
     .process = process,
     .state_bytes = sizeof(struct state),
     .delay_floats = RING,
-    .dsp_cost = 70,                      /* ten times the average load in percent on a real MS-70CDR: 6.1 with one head, 6.9 with three */
+    .dsp_cost = 66,
     .bypass = ZFX_BYPASS_TAILS,
 };

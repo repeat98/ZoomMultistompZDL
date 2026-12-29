@@ -2,7 +2,7 @@
 
 A three-head tape echo for the Zoom MS-70CDR by Jannik Aßfalg, voiced after UA's Galaxy Tape Echo (by measuring its
 audio output only; no code or data of the plugin is used, and UA has no part in it). The first six knobs follow Zoom's own TapeEcho3.
-Delay group, ID 8/441, version 1.00.
+Delay group, ID 8/441, version 1.02.
 
 | Knob | Range | |
 | --- | --- | --- |
@@ -35,7 +35,15 @@ First echo within 1 dB up to 6 kHz at most settings (1.9 dB at the slowest speed
 Known differences: at the slowest speed 4 dB more at 10-12 kHz, runaway settles at 550 Hz (Galaxy 420), hiss 3-4 dB
 higher (at -121 dBFS or lower), Galaxy's level loss on old, slow tape (up to 3 dB) is left out, no spring reverb.
 
-## On a real MS-70CDR (MIDISTOMP 2.0.5, 28 Dec 2026)
+## Version 1.02
+
+Ferric now reserves 66 DSP units per slot, down from 70. The gain targets update when the relevant knobs change. The motor, tempo and gain ramps keep running.
+
+Check the load in your patch before playing live. The patch budget alone cannot guarantee uninterrupted audio.
+
+The control layout and defaults are unchanged. The compiled A/B renders matched 1.00 sample for sample in the tested settings. On 29 December 2026 the effect ran in a chain on an MS-70CDR with MIDISTOMP 2.0.5. The USB readback matched the published file. The author confirmed playing it and checking saved patches after restarting the pedal.
+
+## Version 1.00 · On a real MS-70CDR (MIDISTOMP 2.0.5, 28 Dec 2026)
 
 Measured on this exact 1.00 file, except the longest block with all knobs up (version 0.20, same sound code).
 
