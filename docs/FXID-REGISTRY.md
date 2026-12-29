@@ -84,6 +84,7 @@ section "IDs used by other collections" was added.
 | 408 | 9 | Galactic | `src/airwindows/galactic` | Hardware unverified |
 | 946 | 8 | TapeEcho4 | `src/airwindows/tapeecho4` | Ships as TEcho4.ZDL. Was 409 until 2026-10-29 (issue #8) |
 | 410 | 1 | OTT | `src/custom/ott` | Hardware unverified |
+| 925 | 8 | Fall910 | `src/custom/fall910` | Hardware unverified |
 
 Retired: **409 / gid 8** (TapeEcho4 until 2026-10-29). Spool.ZDL uses it;
 never reuse it.
