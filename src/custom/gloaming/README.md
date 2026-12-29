@@ -2,7 +2,7 @@
 
 A lush, moving, 1970s-style digital reverb for the Zoom MS-70CDR by Jannik Aßfalg, stereo in and out. Own code on
 Dattorro's published figure-eight reverb structure (JAES 1997), tuned by measuring only the audio output of a commercial
-vintage reverb; its maker has no part in this and none of its code or data is used. Delay group, ID 8/443, version 1.00.
+vintage reverb; its maker has no part in this and none of its code or data is used. Delay group, ID 8/443, version 1.02.
 
 | Knob | Range | |
 | --- | --- | --- |
@@ -38,7 +38,15 @@ linker. It needs TI cl6x 8.5 and your own copy of Zoom's 2.10 updater, and takes
 Check: `python3 check.py ZIDDLE/crates/4-make/effect-contract/include` (needs numpy and scipy; add `safety` or `sound` for one half).
 Picture: `python3 picture.py Gloaming pic.pbm`, then `ziddle effect icon pic.pbm` into `gloaming_picture.h`.
 
-## On a real MS-70CDR (MIDISTOMP 2.0.5, 28 Dec 2026)
+## Version 1.02
+
+Gloaming now reserves 79 DSP units per slot, down from 80. The four-sample allpass runs as an unrolled loop. The reverb refreshes its settings at a mode change without repeating the calculation for the rest of the buffer clear.
+
+Check the load in your patch before playing live. The patch budget alone cannot guarantee uninterrupted audio.
+
+The control layout and defaults are unchanged. The compiled A/B renders matched 1.00 sample for sample in the tested settings. On 29 December 2026 the effect ran in a chain on an MS-70CDR with MIDISTOMP 2.0.5. The USB readback matched the published file. The author confirmed playing it and checking saved patches after restarting the pedal.
+
+## Version 1.00 · On a real MS-70CDR (MIDISTOMP 2.0.5, 28 Dec 2026)
 
 Measured on this exact 1.00 file unless a line says otherwise.
 

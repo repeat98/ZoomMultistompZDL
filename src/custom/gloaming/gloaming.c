@@ -107,7 +107,7 @@ struct state {
 APART static void allpass(float *restrict x, float *restrict ring, const float *restrict old, int w, const struct line *restrict l, float g)
 {
     int i, write = w + l->write, read = w + l->read;
-    #pragma UNROLL(1)
+    #pragma UNROLL(4)
     for (i = 0; i < HALF; i++) {
         float d = old[(read + i) & MASK], v = x[i] - g * d;
         ring[(write + i) & MASK] = v; x[i] = d + g * v;
@@ -321,7 +321,7 @@ static void process(const struct zfx_io *io)
     unsigned int sync = io->knob_position[SYNC], mode = io->knob_position[MODE] & 3u, at, i, delay;
 
     if (io->restarted) { clear((float *)s, sizeof *s / sizeof(float)); s->mode = mode; }
-    if (io->knob_changed & ~(1u << PRED | 1u << SYNC) || s->wiped < RING) read_knobs(s, io->knob_value, &modes[s->mode]);     /* or a new mode */
+    if (io->knob_changed & ~(1u << PRED | 1u << SYNC) || !s->wiped || s->wiped == WIPE) read_knobs(s, io->knob_value, &modes[s->mode]);     /* or a new mode */
     if (s->wiped < RING) for (i = 0; i < (io->restarted ? VALUES : WET); i++) s->now[i] = s->want[i];    /* or a line could sway past its new end */
     delay = s->delay;
     if (s->fade == 0.0f) {                   /* not needed in a cross-fade, which costs enough by itself */
@@ -364,7 +364,7 @@ const struct zfx_effect zfx_effect = {
     .name = "Gloaming",
     .category = "DLY",
     .id = 443,
-    .version = "1.00",
+    .version = "1.02",
     .icon = &icon,
     .description = "Lush 1970s-style digital reverb with tap-tempo pre-delay.",
     .knobs = knobs,
@@ -372,6 +372,6 @@ const struct zfx_effect zfx_effect = {
     .process = process,
     .state_bytes = sizeof(struct state),
     .delay_floats = RING + 2 * PRE,
-    .dsp_cost = 80,                      /* ten times the average load in percent on a real MS-70CDR: 6.9 at the defaults, 7.8 at worst */
+    .dsp_cost = 79,
     .bypass = ZFX_BYPASS_TAILS,
 };
