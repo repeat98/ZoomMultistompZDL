@@ -2,7 +2,7 @@
 
 ## Software
 
-SWIRL77.ZDL, 13,396 bytes, SHA-256 `03e78b5cb18270cdca15b4d27f569c678673a46207cc7a7238a2efba3c4ce772`. MS-70CDR 2.10 target, Ziddle 1796941187 and TI cl6x 8.5.0.LTS. Declared patch cost 50 is provisional. A second compilation using only the two source inputs in a clean folder produced a byte-identical file.
+SWIRL77.ZDL, 13,396 bytes, SHA-256 `86af9c43d8a4244907395a665ff5636506b12a1d509f6585dbe962005bd8e9a2`. Delay 948, cost 41. Ziddle 1796941187 with TI cl6x 8.5.0.LTS. A clean compile matched the file read back from the pedal. The earlier listening build differs in one byte for the DSP reservation. Automated knob and bypass renders matched byte for byte.
 
 | Check | Observation |
 |---|---|
@@ -14,6 +14,12 @@ SWIRL77.ZDL, 13,396 bytes, SHA-256 `03e78b5cb18270cdca15b4d27f569c678673a46207cc
 | Audio | Rendered the same mono pad, dub sequence, drum and string loops through both compiled effects. No peak over full scale. Swirl77 matched the host renderer within 0.000004 full scale on these inputs. Applied one constant gain per clip for listening only. All audio stays local. |
 | Measured sweeps | See comparison.csv and the method in README.md. Both effects rendered in Ziddle, compared against published calibration data. |
 
-## Physical pedal
+## On the MS-70CDR, 29 December 2026
 
-Not tested. No install or writes. Before release, back up the pedal and verify the file identity and available patch resources. Confirm the three controls, bypass and re-enable, channel isolation, noise on sustained and fading notes, transition clicks, headroom at both COLOR positions and operation with other effects. Check DSP load during control changes. Save, recall and verify after power cycling. Hardware evaluation and release remain separate from the software listening test.
+Jannik Aßfalg tested the release file on an original MS-70CDR running MIDISTOMP 2.0.5 on Zoom 2.10 at 300 MHz. After a backup, the USB file service installed the file. The readback matched the SHA-256 above. The pedal ran it alone and alongside three other effects. The saved patch was read back with all four effect IDs, enabled states and knob values intact. The DSP bypass mask was clear. The author played all four and reported that they sounded good.
+
+The effect used 4.9% CPU alone and 5.6% in the four-effect patch at RATE 35, COLOR DOWN, LEVEL 41. The allocation of 41 DSP units is based on callback peaks calibrated against ten stock effects. It is a patch reservation. CPU figures come from the pedal’s timing meter, in blocks of eight samples at 44.1 kHz.
+
+The tested order was Fall910, Dusk24 in Echo, Swirl77 and Tide23 in Verb. The meter averaged 62.04% total CPU across six readings and counted no new late blocks across 30 windows of 4,096 blocks. All four reserve 295 of 300 units together. On stock 2.10 the budget is 225, so use fewer effects. A different order with both reverbs active reached 77.6% CPU and flagged a late block. Rapid USB polling also produced late blocks on the starting patch.
+
+Power-cycle recall, exhaustive physical control and footswitch tests, other pedals and unmodified Zoom firmware remain unverified. No reference hardware was used for a direct listening comparison.

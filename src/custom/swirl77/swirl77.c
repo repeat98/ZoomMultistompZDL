@@ -147,7 +147,7 @@ static const struct zfx_dial dials[] = {
 static const struct zfx_icon icon={.screen={screen,.dial_style=ZFX_DIAL_SOLID,.dials=dials}};
 const struct zfx_effect zfx_effect={
     .name="Swirl77", .category="DLY", .id=948, .version="0.10",
-    .dsp_cost=50.0f, /* provisional patch reservation pending a hardware load measurement */
+    .dsp_cost=41.0f,
     .description="Four-stage stereo OTA phaser with a speed-dependent sweep.",
     .knobs=knobs, .knob_count=KNOBS, .icon=&icon,
     .process=process, .state_bytes=sizeof(struct state), .bypass=ZFX_BYPASS_CONTINUE

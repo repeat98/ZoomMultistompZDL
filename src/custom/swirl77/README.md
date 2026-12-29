@@ -1,6 +1,6 @@
 # Swirl77
 
-A stereo four-stage phaser for the original Zoom MS-70CDR, inspired by the 1977 US Issue J circuit. Independent experimental version 0.10, Delay group, ID 8/948. The two sides follow the same sweep and keep their own filter memories.
+A stereo four-stage phaser for the original Zoom MS-70CDR, inspired by the 1977 US Issue J circuit. Independent version 0.10, Delay group, ID 8/948. The two sides follow the same sweep and keep their own filter memories.
 
 Start with everything at its default. Let a chord ring through a full sweep. Switch COLOR up to hear the return emphasize the band between the two moving notches. Reduce LEVEL for loud inputs or when driving another effect.
 
@@ -10,7 +10,7 @@ Start with everything at its default. Let a chord ring through a full sweep. Swi
 | COLOR | DOWN, UP | DOWN | UP adds feedback, changes the sweep depth and slows the cycle at a given RATE. |
 | LEVEL | 0–100 | 50 | Linear output trim from mute to twice nominal gain. |
 
-The footswitch crossfades to dry while the oscillator continues. There is no tempo synchronization, stereo offset or second button gesture. The file is for the original MS-70CDR. It has had emulator testing only.
+The footswitch crossfades to dry while the oscillator continues. There is no tempo synchronization, stereo offset or second button gesture. The file is for the original MS-70CDR. Tested on the original MS-70CDR with MIDISTOMP 2.0.5. Reserves 41 DSP units.
 
 ## Model and references
 
